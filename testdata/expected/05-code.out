@@ -1,0 +1,26 @@
+# Example code
+
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="python" tabindex="0">Python</li>
+<li class="" data-tab-key="js" tabindex="0">JavaScript</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="python" markdown="1">
+
+```python
+print("{hello}")
+```
+
+</div>
+<div class="tab-content " data-tab-key="js" markdown="1">
+
+```js
+console.log("{hello}");
+```
+
+</div>
+</div>
+</div>
+
+The placeholders in the snippets are not template fields.

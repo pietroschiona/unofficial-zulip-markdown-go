@@ -1,0 +1,54 @@
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="python" tabindex="0">Python</li>
+<li class="" data-tab-key="js" tabindex="0">JavaScript</li>
+<li class="" data-tab-key="curl" tabindex="0">curl</li>
+<li class="" data-tab-key="zulip-send" tabindex="0">zulip-send</li>
+<li class="" data-tab-key="grafana-latest" tabindex="0">Grafana 8.3+</li>
+<li class="" data-tab-key="grafana-older-version" tabindex="0">Grafana 8.2 and below</li>
+<li class="" data-tab-key="send-channel-message" tabindex="0">Send a channel message</li>
+<li class="" data-tab-key="send-dm" tabindex="0">Send a DM</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="python" markdown="1">
+
+Install the client with pip.
+
+</div>
+<div class="tab-content " data-tab-key="js" markdown="1">
+
+Install the client with npm.
+
+</div>
+<div class="tab-content " data-tab-key="curl" markdown="1">
+
+Call the API with curl.
+
+</div>
+<div class="tab-content " data-tab-key="zulip-send" markdown="1">
+
+Use the zulip-send script.
+
+</div>
+<div class="tab-content " data-tab-key="grafana-latest" markdown="1">
+
+Import the Grafana 8.3+ dashboard.
+
+</div>
+<div class="tab-content " data-tab-key="grafana-older-version" markdown="1">
+
+Import the Grafana 8.2 dashboard.
+
+</div>
+<div class="tab-content " data-tab-key="send-channel-message" markdown="1">
+
+Send a channel message.
+
+</div>
+<div class="tab-content " data-tab-key="send-dm" markdown="1">
+
+Send a direct message.
+
+</div>
+</div>
+</div>

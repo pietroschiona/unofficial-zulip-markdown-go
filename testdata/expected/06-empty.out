@@ -1,0 +1,30 @@
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="python" tabindex="0">Python</li>
+<li class="" data-tab-key="js" tabindex="0">JavaScript</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="python" markdown="1">
+
+
+
+</div>
+<div class="tab-content " data-tab-key="js" markdown="1">
+
+
+
+</div>
+</div>
+</div>
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="curl" tabindex="0">curl</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="curl" markdown="1">
+
+curl example
+
+</div>
+</div>
+</div>

@@ -1,0 +1,29 @@
+# Invite people
+
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="for-yourself" tabindex="0">For yourself</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="for-yourself" markdown="1">
+
+This invitation is for you alone.
+
+</div>
+</div>
+</div>
+
+## After inviting
+
+<div class="tabbed-section has-tabs" markdown="1">
+<ul class="nav">
+<li class="active" data-tab-key="for-a-bot" tabindex="0">For a bot</li>
+</ul>
+<div class="blocks">
+<div class="tab-content active" data-tab-key="for-a-bot" markdown="1">
+
+Use the bot's email address.
+
+</div>
+</div>
+</div>
