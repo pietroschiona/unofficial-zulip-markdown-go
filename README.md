@@ -56,6 +56,9 @@ git -C upstream-checkout checkout 3ed5a54415180957a108e987d3c59c7bed15147d
 # OK unofficial-zulip-markdown-go: 6/6 (oracle)
 ```
 
+The oracle bind-mounts `upstream-checkout`, so keep it on a path Docker shares:
+Docker Desktop shares your home directory but not `/tmp`.
+
 Neither command changes a tracked file. `--setup` builds `port/bin/zulipmd` and
 `port/bin/bench` (gitignored), builds the pinned Python image, and writes the
 toolchain state to `${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-zulip-markdown-go`.
