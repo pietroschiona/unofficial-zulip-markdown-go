@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
+	"github.com/pietroschiona/unofficial-zulip-markdown-go/port/markdown"
 )
 
 // TestCorpusParity compares the port with outputs recorded from the upstream

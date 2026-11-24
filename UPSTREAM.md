@@ -14,6 +14,16 @@
 | Upstream NOTICE SHA-256 | `ef834c61ff290fa1e96b68300e45d3753aafc368dce6137e134c5c270782c61a` |
 | Upstream LICENSE SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` |
 
+## License check
+
+`LICENSE` is byte-identical to the upstream Apache-2.0 text. Checked
+2026-11-24:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/zulip/zulip/3ed5a54415180957a108e987d3c59c7bed15147d/LICENSE | sha256sum
+# cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+```
+
 ## Why this module, and not the whole renderer
 
 `zerver/lib/markdown/__init__.py` (111 KB) is the whole renderer. Its

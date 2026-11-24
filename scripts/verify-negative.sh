@@ -29,6 +29,7 @@ if ! timeout 1800 ./verify.sh --setup >"$TMP/setup.log" 2>&1; then
 fi
 
 bin=port/bin/zulipmd
+[ -x "$bin" ] || { echo "NEGATIVE FAIL: setup did not produce $bin" >&2; exit 1; }
 mv "$bin" "$bin.real"
 {
   printf '%s\n' '#!/bin/sh'
@@ -39,6 +40,7 @@ mv "$bin" "$bin.real"
 } > "$bin"
 chmod +x "$bin"
 cache="$XDG_CACHE_HOME/unofficial-zulip-markdown-go"
+mkdir -p "$cache"
 sha256sum "$bin" | awk '{print $1}' > "$cache/binary.sha256"
 
 set +e

@@ -26,9 +26,13 @@ flowchart LR
   F -->|different| H[FAIL]
 ```
 
-Both sides receive the same input. The expected bytes were recorded from the
-upstream Python module running under python-markdown before the port existed;
-the comparison is byte for byte, including the exit code.
+Both sides receive the same input. The expected bytes were recorded by running
+the upstream Python module under python-markdown in the pinned image; the
+vendored files are hash-checked against the pinned commit and a reader can
+re-derive the bytes with `./verify.sh --oracle`. The comparison is byte for
+byte; the exit code is compared too when a case records one in
+`testdata/expected/<case>.code` (no case here does: all six are valid documents
+and exit 0).
 
 ## Verify in five minutes
 
@@ -61,7 +65,7 @@ The no-flag run compiles and runs the Go tests, so it needs a Go toolchain too.
 ## Use it
 
 ```go
-import "github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
+import "github.com/pietroschiona/unofficial-zulip-markdown-go/port/markdown"
 ```
 
 ```go
@@ -86,8 +90,9 @@ Go port on the same host, both reporting their own in-process loop time
 development machine the recorded 20-run median is **4.87×**; repeated runs have
 landed between **4.8× and 5.0×**. Treat the claim as **about 4.9×**. The
 method and per-case numbers are in [bench/REPORT.md](bench/REPORT.md); the
-per-run samples, p95 and the speedup floor are in
-`bench/evidence/results.json`.
+recorded medians, p95 and the 2.0× floor are in `bench/evidence/results.json`,
+and a fresh `./bench/run.sh` writes the per-run samples to
+`bench/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
 

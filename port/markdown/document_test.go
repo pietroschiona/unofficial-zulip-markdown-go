@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
+	"github.com/pietroschiona/unofficial-zulip-markdown-go/port/markdown"
 )
 
 // TestCRLFMatchesLF pins the Python behaviour the CLI has to reproduce: the

@@ -12,7 +12,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
+	"github.com/pietroschiona/unofficial-zulip-markdown-go/port/markdown"
 )
 
 func main() {
