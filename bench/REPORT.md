@@ -1,6 +1,6 @@
 # Benchmark report — Zulip tabbed sections
 
-Date: 2026-11-23. Machine: Linux 7.0.0-43-generic, x86_64, Python 3.14.4 on the host,
+Date: 2026-11-24. Machine: Linux 7.0.0-43-generic, x86_64, Python 3.14.4 on the host,
 upstream side in the pinned image `zulip-md-py:1`.
 
 ## What is compared
@@ -16,14 +16,17 @@ file reading are outside the measured window on both sides.
 
 ## Result
 
+Recorded run: 2 warmup runs per side, then 20 measured runs per side,
+alternating order.
+
 | metric | source (Python) | target (Go) | ratio |
 |---|---|---|---|
-| median loop, 6 docs × 200 reps | 49.12 ms | 10.07 ms | **4.88×** |
-| p95 | 51.24 ms | 11.24 ms | 4.56× |
+| median loop, 6 docs × 200 reps | 48.14 ms | 9.88 ms | **4.87×** |
+| p95 | 52.72 ms | 10.77 ms | 4.90× |
 
-The comparison floor is 2.0×; the run passed with 4.88×. Evidence:
-`bench/evidence/results.json` (recorded run) and `bench/results.json` (repo-local
-`bench/run.sh`, 4.79×, same 5-run median scheme).
+The comparison floor is 2.0×; the run passed with 4.87×. Evidence:
+`bench/evidence/results.json` (recorded run). A local `./bench/run.sh` writes
+its own run to `bench/results.json`.
 
 ## Why the Go side is faster here
 
@@ -37,16 +40,8 @@ code path renders arbitrary input.
 ## How to reproduce
 
 ```
-./bench/run.sh          # builds the bench binary, runs source and target 5× interleaved
+./bench/run.sh          # builds the bench binary, runs source and target 20× interleaved
 ```
 
 The oracle image is rebuilt with `docker build -t zulip-md-py:1 bench/py`; package
 versions are pinned in `bench/py/requirements.txt`, so expected outputs are stable.
-
-## Limits of the claim
-
-This is a single-machine measurement of one module on one corpus. It says the Go
-port removes a Python-interpreter cost per document; it does not claim the same
-ratio on other hardware or other Zulip modules. The corpus is small and
-synthetic-by-shape (six documents); it is a correctness fixture first and a
-benchmark second.

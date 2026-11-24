@@ -38,8 +38,8 @@ at commit `3ed5a54415180957a108e987d3c59c7bed15147d`.
 | Step | Time |
 |---|---|
 | `./verify.sh --setup` | 1 s with the image already built (about 35 s on a cold Docker cache) |
-| `./verify.sh` | 1 s |
-| `./verify.sh --oracle --upstream DIR` | 4 s |
+| `./verify.sh` | 0 s |
+| `./verify.sh --oracle --upstream DIR` | 3 s |
 
 These are wall-clock times on one machine; they show the order of magnitude,
 not a guarantee for yours.

@@ -78,13 +78,12 @@ There is no silent fallback.
 
 ## Performance
 
-<!-- TBD measure -->
 The benchmark runs the upstream preprocessor inside the pinned image and the
 Go port on the same host, both reporting their own in-process loop time
-(`loop_ns`) so interpreter and container startup are excluded. The measured
-ratio will be published as a range here and in
-[bench/REPORT.md](bench/REPORT.md); the chart is generated from
-`bench/evidence/results.json`.
+(`loop_ns`) so interpreter and container startup are excluded. On the
+development machine the measured ratio is **4.87×** (median of 20 runs after 2
+warmup runs). The numbers and raw samples are in
+[bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
 
@@ -104,4 +103,5 @@ Treat the number as one machine, one run, not a promise.
 - [UPSTREAM.md](UPSTREAM.md) — commit, files, what was ported and what was not.
 - [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
 - [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [HISTORY.md](HISTORY.md) — dated record of verification runs.
 - [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).
