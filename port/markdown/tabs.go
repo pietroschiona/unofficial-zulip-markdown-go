@@ -1,6 +1,7 @@
 // Package markdown is an independent Go port of Zulip's tabbed-sections
 // Markdown preprocessor (zerver/lib/markdown/tabbed_sections.py).
 //
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
 // SPDX-License-Identifier: Apache-2.0
 package markdown
 

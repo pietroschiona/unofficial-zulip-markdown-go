@@ -2,6 +2,7 @@
 // expands Zulip tabbed sections exactly like Zulip's preprocessor, and writes
 // the resulting document to stdout.
 //
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
 // SPDX-License-Identifier: Apache-2.0
 package main
 
