@@ -46,3 +46,5 @@ code path renders arbitrary input.
 
 The oracle image is rebuilt with `docker build -t zulip-md-py:1 bench/py`; package
 versions are pinned in `bench/py/requirements.txt`, so expected outputs are stable.
+
+Canonical claim (source: `bench/PUBLIC.json`): **about 4.9×**.
