@@ -26,7 +26,8 @@ alternating order.
 
 The comparison floor is 2.0×; the run passed with 4.87×. Evidence:
 `bench/evidence/results.json` (recorded run). A local `./bench/run.sh` writes
-its own run to `bench/results.json`.
+its own run to `bench/results.json`. An earlier 10-run series measured 4.88×,
+so the claim is "about 4.9×", not a decimal to chase.
 
 ## Why the Go side is faster here
 
