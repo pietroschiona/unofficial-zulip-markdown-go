@@ -82,7 +82,7 @@ The benchmark runs the upstream preprocessor inside the pinned image and the
 Go port on the same host, both reporting their own in-process loop time
 (`loop_ns`) so interpreter and container startup are excluded. On the
 development machine the recorded 20-run median is **4.87×**; repeated runs have
-landed between **4.8× and 4.9×**. Treat the claim as **about 4.9×**. The
+landed between **4.8× and 5.0×**. Treat the claim as **about 4.9×**. The
 numbers and raw samples are in [bench/REPORT.md](bench/REPORT.md) and
 `bench/evidence/results.json`.
 
