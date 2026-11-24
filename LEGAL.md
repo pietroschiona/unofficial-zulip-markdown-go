@@ -1,22 +1,22 @@
-# Licenza e distribuzione
+# Licence and distribution
 
-## Licenza in ingresso
+## Inbound licence
 
-**Apache License 2.0** — Zulip, Copyright Kandra Labs, Inc. Il testo integrale è riprodotto in
-`LICENSE`; `NOTICE` conserva le informazioni del progetto originale.
+**Apache License 2.0** — Zulip, Copyright Kandra Labs, Inc. The full text is reproduced in
+`LICENSE`; `NOTICE` keeps the original project's information.
 
-## Licenza in uscita
+## Outbound licence
 
-**Apache-2.0**, la stessa del monte sorgente. Port indipendente in Go del preprocessore
-«tabbed sections».
+**Apache-2.0**, the same as upstream. An independent Go port of the "tabbed sections"
+preprocessor.
 
-## Obblighi
+## Obligations
 
-- Conservare `LICENSE` e `NOTICE` (Apache-2.0 §4).
-- Dichiarare le modifiche: questo repository è una riscrittura, non l'originale (`UPSTREAM.md`).
-- Nome e marchio «Zulip» solo per identificare l'origine (`TRADEMARKS.md`).
-- Concessione brevetti inclusa nella licenza; nessuna garanzia.
+- Keep `LICENSE` and `NOTICE` (Apache-2.0 §4).
+- State the changes: this repository is a rewrite, not the original (`UPSTREAM.md`).
+- Use the name and trademark "Zulip" only to identify the origin (`TRADEMARKS.md`).
+- Patent grant included in the licence; no warranty.
 
-## Uso commerciale
+## Commercial use
 
-Consentito; il `NOTICE` deve viaggiare con ogni distribuzione del prodotto.
+Permitted; `NOTICE` must travel with every distribution of the product.
