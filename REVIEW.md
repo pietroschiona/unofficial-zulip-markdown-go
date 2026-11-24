@@ -8,12 +8,11 @@ a human: no person has signed this repository, and nothing here should be read
 as a human endorsement. The agent could read and run commands but not modify
 the tree.
 
-Command, for anyone re-running it: `scripts/independent-review.sh <repo> <out>`
-in the private factory, or directly
+Command, for anyone re-running it:
 `codex exec -s read-only -C . "<the review prompt>"`. Reproducing the *checks*
 needs only `./verify.sh`.
 
-Scope: the working tree at the commit named below — the port, corpus and gate,
+Scope: the working tree at the commit named below — the port, corpus and check,
 the benchmark scripts and evidence, the documentation claims, and the CI
 configuration.
 
@@ -33,9 +32,9 @@ are open, not closed.
    CLI and the bench both use it; `port/markdown/document_test.go` pins the
    LF-twin equality and the fail-closed unknown-key case; an end-to-end run of
    the CRLF twin now exits 2.
-2. **Medium — CI never ran the oracle or the negative gate.** **Fixed for the
-   negative gate**: the workflow runs `scripts/verify-negative.sh` after the
-   gate. The oracle stays a manual path: it needs a network clone of the
+2. **Medium — CI never ran the oracle or the negative check.** **Fixed for the
+   negative check**: the workflow runs `scripts/verify-negative.sh` after the
+   check. The oracle stays a manual path: it needs a network clone of the
    upstream checkout and proves provenance, not a regression on this tree
    (`VERIFY.md`).
 3. **Medium — `EVIDENCE.md` promised an evidence checker that does not exist.**
@@ -52,7 +51,7 @@ are open, not closed.
    `.github/workflows/bench-smoke.yml`, `LEGAL.md` and `bench/HOST.md` are
    tracked.
 6. **Low — documentation did not match the commands.** The `--setup` side
-   effects, the gate's expected last line (a following `elapsed_s:` line) and
+   effects, the check's expected last line (a following `elapsed_s:` line) and
    the missing `PATH` note. **Fixed** in `README.md` and `VERIFY.md`.
 7. **Low — the negative test did not isolate the shell comparison layer.**
    Appending to an expected file made the Go test fail first, so the byte
@@ -85,4 +84,4 @@ are open, not closed.
 
 `./verify.sh` and `./verify.sh --oracle --upstream DIR` are the commands a
 reviewer runs first. If either fails, the claim in `PROOF.md` does not hold.
-`./scripts/verify-negative.sh` proves the gate can fail.
+`./scripts/verify-negative.sh` proves the check can fail.
