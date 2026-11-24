@@ -14,7 +14,7 @@ test:
 	cd port && $(GO) test ./...
 
 corpus:
-	cd port && $(GO) test -run TestFrozenCorpus -v
+	cd port && $(GO) test -run TestCorpusParity -v
 
 image:
 	docker build -t $(IMAGE) bench/py

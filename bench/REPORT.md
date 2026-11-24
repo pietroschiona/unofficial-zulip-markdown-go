@@ -21,8 +21,8 @@ file reading are outside the measured window on both sides.
 | median loop, 6 docs × 200 reps | 49.12 ms | 10.07 ms | **4.88×** |
 | p95 | 51.24 ms | 11.24 ms | 4.56× |
 
-Gate threshold is 2.0×; the run passed with 4.88×. Evidence:
-`bench/evidence/results.json` (factory run) and `bench/results.json` (repo-local
+The comparison floor is 2.0×; the run passed with 4.88×. Evidence:
+`bench/evidence/results.json` (recorded run) and `bench/results.json` (repo-local
 `bench/run.sh`, 4.79×, same 5-run median scheme).
 
 ## Why the Go side is faster here

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 // Command bench measures the in-process cost of expanding every document in
 // a corpus. It exists so the benchmark compares the preprocessor, not process
 // startup: the loop is timed with time.Since and reported as loop_ns.

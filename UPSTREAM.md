@@ -16,17 +16,15 @@
 
 ## Why this module, and not the whole renderer
 
-The product plan named `zerver/lib/markdown/__init__.py` (111 KB) as the
-candidate. Its module-level imports pull in Django settings and models,
-`python-markdown` extensions, `pygments`, linkifiers and the Zulip ORM, so it
-cannot be executed as an isolated function without recreating the server.
+`zerver/lib/markdown/__init__.py` (111 KB) is the whole renderer. Its
+module-level imports pull in Django settings and models, `python-markdown`
+extensions, `pygments`, linkifiers and the Zulip ORM, so it cannot be executed
+as an isolated function without recreating the server.
 
-The plan's own gate says: if the renderer does not isolate, drop the candidate
-or choose a purer submodule. This repository takes the second option and ports
-the **tabbed-sections preprocessor**, a real stage of the same Markdown
-pipeline, used to render the help-center documentation under
-`starlight_help/`. It depends only on `python-markdown`'s preprocessor base
-class; its algorithm is pure text in, text out.
+This repository therefore ports the **tabbed-sections preprocessor**, a real
+stage of the same Markdown pipeline, used to render the help-center
+documentation under `starlight_help/`. It depends only on `python-markdown`'s
+preprocessor base class; its algorithm is pure text in, text out.
 
 ## What was ported
 
@@ -53,7 +51,7 @@ byte-identical to upstream; `sha256sum` on each must match the values above.
 The empty `__init__.py` files only make the vendored package importable and
 are not upstream artifacts.
 
-## How the corpus was frozen
+## How the reference corpus was recorded
 
 1. `bench/py/oracle.py` imports the vendored module, builds a
    `TabbedSectionsPreprocessor` on a plain `markdown.Markdown()` instance and

@@ -1,0 +1,20 @@
+# Upstream check — unofficial-zulip-markdown-go
+
+Checked: 2026-11-24
+
+- Repository: https://github.com/zulip/zulip
+- Pinned commit in UPSTREAM.md: 3ed5a54415180957a108e987d3c59c7bed15147d
+- Checkout HEAD: 3ed5a54415180957a108e987d3c59c7bed15147d
+- Pin comparison: HEAD equals the pinned commit
+
+Command, run from the upstream checkout root:
+
+    sha256sum -c bench/evidence/upstream-files.sha256
+
+Output:
+
+    zerver/lib/markdown/tabbed_sections.py: OK
+    zerver/lib/markdown/priorities.py: OK
+
+The vendored copies under `bench/py/upstream` have the same SHA-256 values, so
+the oracle runs the files that the pinned upstream commit contains.

@@ -1,55 +1,107 @@
 # unofficial-zulip-markdown-go
 
 An independent Go port of Zulip's tabbed-sections Markdown preprocessor
-(`zerver/lib/markdown/tabbed_sections.py`). The port reproduces the exact HTML
-upstream emits for `{start_tabs} … {end_tabs}` blocks, minus the Django layer, so
-the behaviour can be reused outside Zulip.
+(`zerver/lib/markdown/tabbed_sections.py`), upstream `zulip/zulip` @ `3ed5a54`,
+Apache-2.0.
 
-- Upstream: `zulip/zulip` @ `3ed5a54415180957a108e987d3c59c7bed15147d`, Apache-2.0.
-- Port: Apache-2.0, see `LICENSE` and `NOTICE`.
-- What was ported, what was left out: `UPSTREAM.md`.
-- Trademark policy: `TRADEMARKS.md`.
+This repository is Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-## Layout
+## Not affiliated
 
-```
-port/            Go implementation, no third-party dependencies
-  markdown/      tabs.go — the preprocessor
-  cmd/zulipmd/   CLI: file argument or stdin → rendered Markdown on stdout
-  cmd/bench/     in-process loop benchmark used for the speed comparison
-bench/py/        upstream Python module (vendored verbatim) + oracle + bench
-testdata/        frozen corpus (*.md) and upstream-generated expectations (*.out)
-```
+This is an unofficial project. It is not affiliated with, endorsed by, or
+sponsored by Zulip or Kandra Labs. Zulip is a trademark of its owner; see
+[TRADEMARKS.md](TRADEMARKS.md). Vendored upstream files keep their copyright.
 
-## Verify
+## How verification works
 
-```
-cd port && go test ./...          # corpus: port output == upstream output
-go build -trimpath -o bin/zulipmd ./cmd/zulipmd
-./bin/zulipmd ../../testdata/corpus/01-basic.md
+```mermaid
+flowchart LR
+  A[input case] --> B[Go port]
+  A --> C[upstream at pinned commit]
+  B --> D[port output]
+  C --> E[expected output]
+  D --> F{byte compare}
+  E --> F
+  F -->|equal| G[PASS]
+  F -->|different| H[FAIL]
 ```
 
-The expectations in `testdata/expected/` are produced by running the vendored
-upstream module through python-markdown, never by the Go code. `bench/py/Dockerfile`
-pins the interpreter and package versions, so the oracle is reproducible.
+Both sides receive the same input. The expected bytes were recorded from the
+upstream Python module running under python-markdown before the port existed;
+the comparison is byte for byte, including the exit code.
 
-## Benchmark
+## Verify in five minutes
 
+Go 1.25 or newer and Docker for the oracle. The first command builds the port,
+builds the pinned interpreter image from `bench/py/Dockerfile` and records its
+ID. It needs network access; the other commands do not.
+
+```sh
+export PATH="$HOME/.local/go/bin:$PATH"
+./verify.sh --setup
+./verify.sh
+# OK unofficial-zulip-markdown-go: 6/6
 ```
-./bench/run.sh
+
+Reproduce the expected bytes from the upstream source:
+
+```sh
+git clone https://github.com/zulip/zulip upstream-checkout
+git -C upstream-checkout checkout 3ed5a54415180957a108e987d3c59c7bed15147d
+./verify.sh --oracle --upstream upstream-checkout
+# OK unofficial-zulip-markdown-go: 6/6 (oracle)
 ```
 
-Runs the upstream preprocessor inside a pinned Docker image and the Go port on the
-same host, five interleaved runs after one warm-up. Both sides report their own
-in-process loop time (`loop_ns`), so interpreter and container start-up are
-excluded. The measured ratio for this machine is recorded in `bench/REPORT.md`;
-the factory-generated evidence lives in `bench/evidence/results.json`.
+Neither command edits the repository. `--setup` writes only to
+`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-zulip-markdown-go`.
+`testdata/SHA256SUMS` records every input, expected output and vendored file.
 
-The number is a local measurement, not a promise: the two implementations differ
-in their host runtime, and a different corpus will produce a different ratio.
+## Use it
 
-## License
+```go
+import "github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
+```
 
-The ported behaviour follows Apache-2.0, as does the project as a whole. Upstream
-files below `bench/py/upstream/` are byte-identical copies and keep their original
-copyright; see `NOTICE`.
+```go
+out, err := markdown.Run(strings.Split(source, "\n"))
+```
+
+Build the CLI, which reads a file or stdin and writes rendered Markdown:
+
+```sh
+cd port && go build -trimpath -o bin/zulipmd ./cmd/zulipmd
+./bin/zulipmd ../testdata/corpus/01-basic.md
+```
+
+Invalid tab blocks return an error; the CLI exits 2 and writes to stderr.
+There is no silent fallback.
+
+## Performance
+
+<!-- TBD measure -->
+The benchmark runs the upstream preprocessor inside the pinned image and the
+Go port on the same host, both reporting their own in-process loop time
+(`loop_ns`) so interpreter and container startup are excluded. The measured
+ratio will be published as a range here and in
+[bench/REPORT.md](bench/REPORT.md); the chart is generated from
+`bench/evidence/results.json`.
+
+![Measured speedup](docs/img/speedup.svg)
+
+Treat the number as one machine, one run, not a promise.
+
+## Limits
+
+- Only `tabbed_sections.py` is ported. The rest of Zulip's Markdown pipeline
+  (Django, extensions, renderers) is out of scope.
+- The corpus is a behaviour sample of six inputs, not the upstream test suite.
+- The host Python and Go runtimes differ; only preprocessor work is compared.
+- This is a demonstration, not a drop-in replacement for Zulip Markdown.
+
+## Docs map
+
+- [PROOF.md](PROOF.md) — every claim and the command that checks it.
+- [UPSTREAM.md](UPSTREAM.md) — commit, files, what was ported and what was not.
+- [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
+- [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).

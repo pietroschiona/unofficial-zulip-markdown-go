@@ -1,0 +1,45 @@
+{
+  "generated": "2026-11-24",
+  "command": "sh bench/oracle.sh <case>",
+  "upstream": {
+    "repository": "https://github.com/zulip/zulip",
+    "commit": "3ed5a54415180957a108e987d3c59c7bed15147d",
+    "files": {
+      "zerver/lib/markdown/tabbed_sections.py": "54540f63f284aa95914419ab9533bd477d744bc8e7b06e9c4f1f34b9439d7d7c",
+      "zerver/lib/markdown/priorities.py": "548410abd272483cb23d94cdd4deff36a6104f1945f453151f638aba2a2ca79a"
+    }
+  },
+  "runtime": "zulip-md-py:1 (python:3.13-slim@sha256:48d884813cf44e927cf64c5529dd630dd3b18338c6dc727991eef9b71e934a20)",
+  "cases": [
+    {
+      "case": "testdata/corpus/01-basic.md",
+      "expected": "testdata/expected/01-basic.out",
+      "sha256": "21fa6f68931be9c85d865d18d596995ea0c3baf21ad18e698d4d92025edee4bf"
+    },
+    {
+      "case": "testdata/corpus/02-no-tabs.md",
+      "expected": "testdata/expected/02-no-tabs.out",
+      "sha256": "662c5e6d884bc54239a16a47b92961c10cdb14db6284820e88377c2e4b7723ed"
+    },
+    {
+      "case": "testdata/corpus/03-multiple.md",
+      "expected": "testdata/expected/03-multiple.out",
+      "sha256": "5c9d784c9688bc8d54f4ac833f4077ed195bbcc09626a477a9f07caa8793dd7b"
+    },
+    {
+      "case": "testdata/corpus/04-labels.md",
+      "expected": "testdata/expected/04-labels.out",
+      "sha256": "92b23602614883c1fab51258c3977944d0b210186af63e53e0bb245453d1f47a"
+    },
+    {
+      "case": "testdata/corpus/05-code.md",
+      "expected": "testdata/expected/05-code.out",
+      "sha256": "c00d65f1f0b0b5a535ec5556354f1e3cada59d25fa3e8fe65ae322b9f08eca5e"
+    },
+    {
+      "case": "testdata/corpus/06-empty.md",
+      "expected": "testdata/expected/06-empty.out",
+      "sha256": "9b2c921417348fbabc6f7a2a6fcc0ccb4e203e13db11979f99b11b0201df68fd"
+    }
+  ]
+}

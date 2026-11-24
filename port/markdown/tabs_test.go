@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package markdown_test
 
 import (
@@ -9,17 +12,18 @@ import (
 	"github.com/pietroschiona/unofficial-zulip-markdown-go/markdown"
 )
 
-// TestFrozenCorpus compares the port with outputs produced by the upstream
+// TestCorpusParity compares the port with outputs recorded from the upstream
 // Zulip tabbed-sections preprocessor. Expected files are never regenerated
 // here.
-func TestFrozenCorpus(t *testing.T) {
+func TestCorpusParity(t *testing.T) {
 	inputs, err := filepath.Glob("../../testdata/corpus/*.md")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(inputs) == 0 {
-		t.Fatal("no frozen cases")
+		t.Fatal("no cases")
 	}
+	t.Logf("cases: %d", len(inputs))
 	for _, in := range inputs {
 		name := filepath.Base(in)
 		t.Run(name, func(t *testing.T) {
