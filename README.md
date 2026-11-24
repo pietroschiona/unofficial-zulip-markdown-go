@@ -52,8 +52,10 @@ git -C upstream-checkout checkout 3ed5a54415180957a108e987d3c59c7bed15147d
 # OK unofficial-zulip-markdown-go: 6/6 (oracle)
 ```
 
-Neither command edits the repository. `--setup` writes only to
-`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-zulip-markdown-go`.
+Neither command changes a tracked file. `--setup` builds `port/bin/zulipmd` and
+`port/bin/bench` (gitignored), builds the pinned Python image, and writes the
+toolchain state to `${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-zulip-markdown-go`.
+The no-flag run compiles and runs the Go tests, so it needs a Go toolchain too.
 `testdata/SHA256SUMS` records every input, expected output and vendored file.
 
 ## Use it
@@ -83,7 +85,8 @@ Go port on the same host, both reporting their own in-process loop time
 (`loop_ns`) so interpreter and container startup are excluded. On the
 development machine the recorded 20-run median is **4.87×**; repeated runs have
 landed between **4.8× and 5.0×**. Treat the claim as **about 4.9×**. The
-numbers and raw samples are in [bench/REPORT.md](bench/REPORT.md) and
+method and per-case numbers are in [bench/REPORT.md](bench/REPORT.md); the
+per-run samples, p95 and the speedup floor are in
 `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)

@@ -7,7 +7,6 @@
 package main
 
 import (
-	"bufio"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -46,25 +45,12 @@ func main() {
 
 	var docs [][]string
 	for _, name := range files {
-		f, err := os.Open(name)
+		raw, err := os.ReadFile(name)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(2)
 		}
-		sc := bufio.NewScanner(f)
-		sc.Buffer(make([]byte, 0, 1<<20), 1<<20)
-		var raw []string
-		for sc.Scan() {
-			raw = append(raw, strings.TrimSuffix(sc.Text(), "\r"))
-		}
-		if err := sc.Err(); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			f.Close()
-			os.Exit(2)
-		}
-		f.Close()
-		raw = append(raw, "")
-		docs = append(docs, raw)
+		docs = append(docs, markdown.Document(raw))
 	}
 	if len(docs) == 0 {
 		fmt.Fprintln(os.Stderr, "empty corpus")

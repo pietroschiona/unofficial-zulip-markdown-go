@@ -150,3 +150,14 @@ func contentBlocks(s section, lines []string) (string, error) {
 	}
 	return strings.Join(blocks, "\n"), nil
 }
+
+// Document turns a raw document into the lines Run consumes, applying the
+// same universal-newline translation Python performs when the upstream reads
+// a file: CRLF and lone CR both become LF. Splitting without it would leave a
+// trailing "\r" on every line, the marker regexes would never match, and a
+// CRLF document would pass through silently -- a fallback, not an error.
+func Document(raw []byte) []string {
+	s := strings.ReplaceAll(string(raw), "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	return strings.Split(s, "\n")
+}

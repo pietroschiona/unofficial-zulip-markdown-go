@@ -33,7 +33,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	out, err := markdown.Run(strings.Split(string(raw), "\n"))
+	out, err := markdown.Run(markdown.Document(raw))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)

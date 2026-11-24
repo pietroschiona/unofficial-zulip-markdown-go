@@ -6,7 +6,9 @@ You need: Go 1.25 or newer, and Docker. The reference image is built from
 1. Get the repository and enter it: `git clone <repository-url>`.
 2. Build the port and the reference image once: `./verify.sh --setup`.
 3. Run the gate: `./verify.sh`.
-   Expected last line: `OK unofficial-zulip-markdown-go: 6/6`.
+   Expected: `OK unofficial-zulip-markdown-go: 6/6`, then `elapsed_s:`.
+   If `go` is not on your PATH, put it there first:
+   `export PATH="$HOME/.local/go/bin:$PATH"`.
 4. Check the corpus checksums: `sha256sum -c testdata/SHA256SUMS`.
    Expected: every line ends with `OK`.
 5. Read `EVIDENCE.md`: every published number has its command and the hash of the artifact it came from.

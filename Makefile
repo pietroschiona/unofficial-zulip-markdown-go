@@ -26,7 +26,7 @@ oracle: image
 	    python bench/py/oracle.py "$$f" > "testdata/expected/$$b.out"; \
 	done
 
-bench: build
+bench: build image
 	./bench/run.sh
 
 clean:
