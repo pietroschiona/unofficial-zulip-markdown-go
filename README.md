@@ -3,6 +3,7 @@
 ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8)
 ![verified 6/6](https://img.shields.io/badge/verified-6%2F6-brightgreen)
+[![CI](https://github.com/pietroschiona/unofficial-zulip-markdown-go/actions/workflows/ci.yml/badge.svg)](https://github.com/pietroschiona/unofficial-zulip-markdown-go/actions/workflows/ci.yml)
 
 An independent Go port of Zulip's tabbed-sections Markdown preprocessor
 (`zerver/lib/markdown/tabbed_sections.py`), upstream `zulip/zulip` @ `3ed5a54`,
