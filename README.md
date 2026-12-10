@@ -1,5 +1,9 @@
 # unofficial-zulip-markdown-go
 
+![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8)
+![verified 6/6](https://img.shields.io/badge/verified-6%2F6-brightgreen)
+
 An independent Go port of Zulip's tabbed-sections Markdown preprocessor
 (`zerver/lib/markdown/tabbed_sections.py`), upstream `zulip/zulip` @ `3ed5a54`,
 Apache-2.0.
@@ -11,6 +15,20 @@ This repository is Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 This is an unofficial project. It is not affiliated with, endorsed by, or
 sponsored by Zulip or Kandra Labs. Zulip is a trademark of its owner; see
 [TRADEMARKS.md](TRADEMARKS.md). Vendored upstream files keep their copyright.
+
+## Proof at a glance
+
+| Item | Value |
+| --- | --- |
+| Cases | 6/6 |
+| Median | 4.87× |
+| Floor | 2.0× |
+| Claim | about 4.9x |
+| Measured | 2026-11-24 |
+| Host | Linux 7.0.0-43-generic x86_64, Go 1.25.1 |
+
+The claim is rounded for public text; the measured median and the recorded
+samples are in `bench/PUBLIC.json` and `bench/evidence/results.json`.
 
 ## How verification works
 
@@ -97,9 +115,11 @@ Measured 2026-11-24. The method and per-case numbers are in
 floor are in `bench/evidence/results.json`, and a fresh `./bench/run.sh`
 writes the per-run samples to `bench/results.json`.
 
-![Measured speedup](docs/img/speedup.svg)
+![Measured speedup over upstream](docs/img/speedup.svg)
+*Speedup per case against the acceptance floor; regenerated from `bench/evidence/results.json`. One machine, one measurement, not a promise.*
 
-Treat the number as one machine, one run, not a promise.
+![Latency per case: upstream vs Go port](docs/img/latency.svg)
+*Median latency of upstream and the Go port per case; same source and caveat: in-process work only, one machine, one measurement.*
 
 ## Limits
 
@@ -115,5 +135,7 @@ Treat the number as one machine, one run, not a promise.
 - [UPSTREAM.md](UPSTREAM.md) — commit, files, what was ported and what was not.
 - [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
 - [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [docs/CHARTS.md](docs/CHARTS.md) — how the SVGs are generated and checked.
+- [scripts/charts.py](scripts/charts.py) — the generator and its drift check.
 - [HISTORY.md](HISTORY.md) — dated record of verification runs.
 - [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).

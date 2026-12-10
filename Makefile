@@ -1,8 +1,9 @@
 GO ?= go
+PY ?= python3
 BIN := port/bin/zulipmd
 IMAGE := zulip-md-py:1
 
-.PHONY: all build test corpus oracle bench image clean
+.PHONY: all build test corpus oracle bench image clean charts charts-check verify
 
 all: build test
 
@@ -28,6 +29,15 @@ oracle: image
 
 bench: build image
 	./bench/run.sh
+
+charts:
+	$(PY) scripts/charts.py
+
+charts-check:
+	$(PY) scripts/charts.py --check
+
+verify: charts-check
+	./verify.sh
 
 clean:
 	rm -f port/bin/zulipmd port/bin/bench

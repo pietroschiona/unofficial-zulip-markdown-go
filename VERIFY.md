@@ -10,16 +10,18 @@ You need: Go 1.25 or newer, and Docker. The reference image is built from
    `export PATH="$HOME/.local/go/bin:$PATH"`.
 3. Run the check: `./verify.sh`.
    Expected: `OK unofficial-zulip-markdown-go: 6/6`, then `elapsed_s:`.
-4. Check the corpus checksums: `sha256sum -c testdata/SHA256SUMS`.
+4. Check that the charts match the recorded evidence:
+   `python3 scripts/charts.py --check`. Expected: `charts: ok`.
+5. Check the corpus checksums: `sha256sum -c testdata/SHA256SUMS`.
    Expected: every line ends with `OK`.
-5. Reproduce the recorded bytes from upstream (claim 4 in `PROOF.md`):
+6. Reproduce the recorded bytes from upstream (claim 4 in `PROOF.md`):
    `./verify.sh --oracle --upstream DIR`, where `DIR` is a checkout of
    https://github.com/zulip/zulip at the commit in `UPSTREAM.md`.
    Expected: `OK unofficial-zulip-markdown-go: 6/6 (oracle)`.
    The oracle bind-mounts `DIR`, so it must sit on a path Docker shares:
    Docker Desktop shares your home directory but not `/tmp`, and a checkout
    under `/tmp` stops with "mounts denied".
-6. Read `EVIDENCE.md`: every published number has its command and the hash of the artifact it came from.
+7. Read `EVIDENCE.md`: every published number has its command and the hash of the artifact it came from.
 
 ## What the check proves
 

@@ -43,6 +43,8 @@ jobs:
           test "${PIPESTATUS[0]}" -eq 0
           grep -q -- '--- PASS: TestCorpusParity' corpus.log
           grep -q "cases: ${EXPECTED_CASES}" corpus.log
+      - name: charts match evidence
+        run: python3 scripts/charts.py --check
       - name: verify
         run: |
           ./verify.sh --setup
