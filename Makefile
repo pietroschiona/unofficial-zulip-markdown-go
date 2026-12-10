@@ -3,7 +3,7 @@ PY ?= python3
 BIN := port/bin/zulipmd
 IMAGE := zulip-md-py:1
 
-.PHONY: all build test corpus oracle bench image clean charts charts-check verify
+.PHONY: all build test corpus oracle bench image clean charts charts-check charts-test verify
 
 all: build test
 
@@ -36,7 +36,10 @@ charts:
 charts-check:
 	$(PY) scripts/charts.py --check
 
-verify: charts-check
+charts-test:
+	$(PY) -m unittest discover -s tests -p 'test_charts.py'
+
+verify: charts-check charts-test
 	./verify.sh
 
 clean:

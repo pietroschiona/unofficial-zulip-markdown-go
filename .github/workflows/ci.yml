@@ -45,6 +45,8 @@ jobs:
           grep -q "cases: ${EXPECTED_CASES}" corpus.log
       - name: charts match evidence
         run: python3 scripts/charts.py --check
+      - name: charts unit tests
+        run: python3 -m unittest discover -s tests -p 'test_charts.py'
       - name: verify
         run: |
           ./verify.sh --setup

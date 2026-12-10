@@ -18,17 +18,12 @@ sponsored by Zulip or Kandra Labs. Zulip is a trademark of its owner; see
 
 ## Proof at a glance
 
-| Item | Value |
-| --- | --- |
-| Cases | 6/6 |
-| Median | 4.87× |
-| Floor | 2.0× |
-| Claim | about 4.9x |
-| Measured | 2026-11-24 |
-| Host | Linux 7.0.0-43-generic x86_64, Go 1.25.1 |
+| Corpus cases | Median | Floor | Claim | Date | Host |
+| --- | --- | --- | --- | --- | --- |
+| 6/6 | 4.87× (20 runs) | 2.0× | about 4.9x | 2026-11-24 | Linux 7.0.0-43-generic x86_64, Go 1.25.1 |
 
-The claim is rounded for public text; the measured median and the recorded
-samples are in `bench/PUBLIC.json` and `bench/evidence/results.json`.
+Corpus cases: `./verify.sh`. Median, claim, date and host: `bench/PUBLIC.json`.
+Floor: `bench/evidence/results.json`.
 
 ## How verification works
 

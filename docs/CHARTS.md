@@ -41,3 +41,8 @@ runs after 2 warmup runs, with the in-process loop and startup excluded. They
 are evidence about this corpus on this host, not a promise of speedup on your
 workload, and not a claim about correctness. Correctness is checked separately
 by `./verify.sh` (6/6 corpus cases).
+
+## Unit tests
+
+`make charts-test` runs `tests/test_charts.py`: fractional tick labels, the
+fail-closed axis, and byte-identical output across two builds. CI runs it.
